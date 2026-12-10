@@ -1,0 +1,116 @@
+.infobox {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 310px;
+    float: right;
+    margin: 20px 0px 0px 15px;
+    padding: 2px 10px 8px 8px;
+    border: 1px solid gray;
+    background-color: #e6e6e645;
+}
+
+.infobox-heading-wrapper {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 4px 2px 0px 0px;
+    text-align: center;
+    width: 100%;
+}
+
+.infobox-image-wrapper {
+    padding: 8px;
+    text-align: center;
+    margin-bottom: 14px;
+    width: 100%;
+}
+
+.infobox-image {
+    width: 100%;
+    margin-bottom: 0px;
+}
+
+.image-description {
+    font-size: 12.5px;
+    line-height: 14px;
+}
+
+.bio-wrapper {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    justify-content: space-between;
+}
+
+.bio-text-wrapper {
+    display: flex;
+    flex-direction: column;
+    width: 70%;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.bio-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: black;
+    width: auto;
+}
+
+.bio-text {
+    font-size: 12.5px;
+    line-height: 16px;
+}
+
+.lists-wrapper {
+    display: flex;
+    flex-direction: row;
+    gap: 50px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+@media screen and (max-width: 600px) {
+    .infobox {
+        width: 100%;
+    }
+
+    .infobox-image {
+        width: 80%;
+        margin-bottom: 0px;
+    }
+
+    .infobox {
+        padding: 0px;
+        border: 1px solid #c9c9c9;
+    }
+
+    .infobox-heading-wrapper {
+        margin: 0px;
+        padding: 15px 10px 15px 10px;
+        border-bottom: 1px solid #c9c9c9;
+    }
+
+    .infobox-image-wrapper {
+        padding: 8px;
+        border-bottom: 1px solid #c9c9c9;
+    }
+
+    .bio-wrapper {
+        padding: 10px;
+        border-bottom: 1px solid #c9c9c9;
+    }
+
+    .image-description {
+        font-size: 14px;
+        line-height: 20px;
+    }
+
+    .breadText {
+        line-height: 22px;
+    }
+
+    ul {
+        line-height: 22px;
+    }
+}

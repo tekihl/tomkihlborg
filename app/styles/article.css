@@ -1,0 +1,26 @@
+.article-section {
+    display: flow-root;
+    padding-top: 15px;
+}
+
+.breadText {
+    padding: 0px 7px 7px 0px;
+    font-size: 14px;
+    line-height: 20px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    color: black;
+}
+
+.title-heading {
+    border-bottom: 1px solid gray;
+}
+
+.sub-heading {
+    border-bottom: 1px solid gray;
+    margin-bottom: 5px;
+}
+
+.sub-sub-heading {
+    padding-top: 5px;
+    padding-bottom: 5px;
+}

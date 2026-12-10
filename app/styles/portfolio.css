@@ -1,0 +1,207 @@
+/* Images inside article text */
+.article-figure {
+    margin: 4px 0 12px;
+    padding: 3px;
+    border: 1px solid #c8ccd1;
+    background: #f8f9fa;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.article-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.article-figure figcaption {
+    padding: 4px 2px 2px;
+    font-size: 12px;
+    line-height: 17px;
+    color: #202122;
+}
+
+.article-figure--right {
+    float: right;
+    clear: right;
+    width: 220px;
+    margin-left: 16px;
+}
+
+.article-figure--left {
+    float: left;
+    clear: left;
+    width: 220px;
+    margin-right: 16px;
+}
+
+.article-figure--full {
+    clear: both;
+}
+
+@media screen and (max-width: 600px) {
+    .article-figure--right,
+    .article-figure--left {
+        float: none;
+        width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+    }
+}
+
+.number-list {
+    list-style: decimal;
+    padding-left: 20px;
+    font-size: 14px;
+    line-height: 23px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Portfolio accordion, Wikipedia navbox style */
+.navbox-group {
+    clear: both;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin: 10px 0;
+    padding: 3px;
+    border: 1px solid #a2a9b1;
+    background: #fdfdfd;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    line-height: 20px;
+    color: #202122;
+}
+
+.navbox-header {
+    display: grid;
+    grid-template-columns: 5em 1fr 5em;
+    align-items: center;
+    padding: 4px 8px;
+    background: #ccf;
+    cursor: pointer;
+    list-style: none;
+}
+
+.navbox-header::-webkit-details-marker {
+    display: none;
+}
+
+.navbox-header:focus-visible {
+    outline: 2px solid #36c;
+    outline-offset: 1px;
+}
+
+.navbox-year {
+    font-size: 12px;
+    color: #54595d;
+}
+
+.navbox-title {
+    text-align: center;
+    font-weight: 700;
+}
+
+.navbox-toggle {
+    text-align: right;
+    font-size: 13px;
+    color: #202122;
+}
+
+.navbox-toggle::before {
+    content: "[";
+}
+
+.navbox-toggle::after {
+    content: "show]";
+    color: #36c;
+}
+
+.navbox[open] .navbox-toggle::after {
+    content: "hide]";
+}
+
+.navbox-header:hover .navbox-toggle::after {
+    text-decoration: underline;
+}
+
+.navbox-body {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin-top: 2px;
+}
+
+.navbox-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 2px;
+}
+
+.navbox-label {
+    width: 1%;
+    white-space: nowrap;
+    padding: 4px 12px;
+    background: #ddf;
+    font-weight: 700;
+    text-align: right;
+    vertical-align: middle;
+}
+
+.navbox-list {
+    padding: 2px 8px;
+    border-left: 2px solid #fdfdfd;
+    vertical-align: middle;
+}
+
+/* Alternate rows, like a navbox */
+.navbox-table tr:nth-child(even) .navbox-list {
+    background: #f7f7f7;
+}
+
+.navbox-list .breadText {
+    padding: 2px 0;
+    margin: 0;
+}
+
+.dot-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.dot-list li {
+    display: inline;
+}
+
+.dot-list li + li::before {
+    content: " · ";
+    font-weight: 700;
+}
+
+/* Same frame as images in article text */
+.navbox-image {
+    display: block;
+    margin: 4px;
+    padding: 3px;
+    border: 1px solid #c8ccd1;
+    background: #f8f9fa;
+}
+
+.navbox-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+@media screen and (max-width: 600px) {
+    .navbox-header {
+        grid-template-columns: 3.5em 1fr 4em;
+    }
+
+    .navbox-label {
+        white-space: normal;
+        text-align: left;
+    }
+}
