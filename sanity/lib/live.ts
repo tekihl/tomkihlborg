@@ -6,4 +6,7 @@ import { client } from './client'
 
 export const { sanityFetch, SanityLive } = defineLive({
   client,
+  // <SanityLive /> only refreshes the site if someone has it open when content is published.
+  // This also refreshes content (and the age in the infobox) at most once a minute on visits.
+  fetchOptions: { revalidate: 60 },
 });
