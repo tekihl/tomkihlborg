@@ -63,8 +63,11 @@
 }
 
 @media screen and (max-width: 600px) {
+    /* Full width with the articles below it, instead of beside it */
     .infobox {
+        float: none;
         width: 100%;
+        margin: 15px 0 0;
     }
 
     .infobox-image {
