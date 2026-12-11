@@ -27,6 +27,13 @@ function PortfolioEntry({item}: {item: PortfolioItem}) {
     const hasDesign = Boolean(item.design?.length)
     const hasDescription = Boolean(item.description?.length)
 
+    const image = item.image ? (
+        <img
+            src={urlFor(item.image).width(1400).auto('format').url()}
+            alt={item.image.alt ?? item.title ?? ''}
+        />
+    ) : null
+
     return (
         <details className="navbox">
             <summary className="navbox-header">
@@ -56,18 +63,12 @@ function PortfolioEntry({item}: {item: PortfolioItem}) {
                     </tbody>
                 </table>
 
-                {item.image ? (
-                    <a
-                        className="navbox-image"
-                        href={urlFor(item.image).auto('format').url()}
-                        target="_blank"
-                        rel="noreferrer"
-                    >
-                        <img
-                            src={urlFor(item.image).width(1400).auto('format').url()}
-                            alt={item.image.alt ?? item.title ?? ''}
-                        />
+                {image && item.url ? (
+                    <a className="navbox-image" href={item.url} target="_blank" rel="noreferrer">
+                        {image}
                     </a>
+                ) : image ? (
+                    <div className="navbox-image">{image}</div>
                 ) : null}
             </div>
         </details>

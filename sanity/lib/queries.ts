@@ -11,6 +11,7 @@ export type PortfolioItem = {
   _key: string
   title?: string
   year?: string
+  url?: string
   description?: PortableTextBlock[]
   technicalSpecs?: string[]
   design?: string[]

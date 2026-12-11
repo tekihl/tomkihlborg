@@ -24,6 +24,13 @@ export const portfolioItemType = defineType({
     }),
     defineField({name: 'year', title: 'Year', type: 'string'}),
     defineField({
+      name: 'url',
+      title: 'Website link',
+      type: 'url',
+      description: 'Optional. Clicking the image opens this address, e.g. https://example.com',
+      validation: (rule) => rule.uri({scheme: ['http', 'https']}),
+    }),
+    defineField({
       name: 'description',
       title: 'Description',
       type: 'simpleText',
