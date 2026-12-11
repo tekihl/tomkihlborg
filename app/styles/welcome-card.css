@@ -1,0 +1,194 @@
+/* Card between the heading and the tab row, which expands downwards shortly after the site loads. */
+.welcome-card {
+    width: 100%;
+}
+
+/* Grows from no height to the height of the card, after a 1.5s wait */
+.welcome-card-expand {
+    display: grid;
+    grid-template-rows: 1fr;
+    animation: welcome-card-expand 0.5s ease-in-out 1.5s backwards;
+}
+
+@keyframes welcome-card-expand {
+    from {
+        grid-template-rows: 0fr;
+        visibility: hidden;
+    }
+
+    to {
+        grid-template-rows: 1fr;
+        visibility: visible;
+    }
+}
+
+/* Hides the part of the card that hasn't been revealed yet */
+.welcome-card-clip {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.welcome-card-inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 10px 0;
+    background: #fff;
+    border: 5px solid #9c0f0f;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.welcome-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 40px;
+    padding: 5px 40px;
+    background: #9c0f0f;
+}
+
+.welcome-card-title {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+    text-align: center;
+}
+
+.welcome-card-close {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 30px;
+    height: 30px;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+/* The two lines of the X */
+.welcome-card-close::before,
+.welcome-card-close::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: #fff;
+    transform: rotate(45deg);
+}
+
+.welcome-card-close::after {
+    transform: rotate(-45deg);
+}
+
+.welcome-card-close:focus-visible {
+    outline: 2px solid #fff;
+}
+
+.welcome-card-message {
+    display: flex;
+    gap: 7px;
+    width: 100%;
+    padding: 8px 10px 0 8px;
+    /* Sets the size of both the text and the icon */
+    font-size: 16px;
+    line-height: 20px;
+}
+
+/* As big as the text, and centred on its first line */
+.welcome-card-message img {
+    flex-shrink: 0;
+    width: 1em;
+    height: 1lh;
+    object-fit: contain;
+}
+
+.welcome-card-message p {
+    color: #000;
+    font-weight: 600;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+.welcome-card-animation {
+    display: block;
+    width: 40%;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+.welcome-card-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    min-height: 40px;
+    margin: 0 10px 10px;
+    padding: 5px 24px;
+    border: 1px solid #b6b6b6;
+    border-radius: 2px;
+    background: #f3f3f3;
+    color: #1206ff;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.welcome-card-button:hover {
+    background: #e6e6e6;
+}
+
+/* Wider than a phone: info icon, message and drawing side by side, and the button
+   (if any) below the message, next to the drawing */
+@media screen and (min-width: 601px) {
+    .welcome-card-inner {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        grid-template-rows: auto auto 1fr;
+        align-items: start;
+    }
+
+    .welcome-card-header {
+        grid-column: 1 / -1;
+    }
+
+    .welcome-card-animation {
+        grid-column: 3;
+        grid-row: 2 / span 2;
+        width: 130px;
+        margin: 10px;
+    }
+
+    /* Lets the icon and the text be placed in the grid separately */
+    .welcome-card-message {
+        display: contents;
+    }
+
+    .welcome-card-message img {
+        grid-column: 1;
+        grid-row: 2;
+        margin: 10px 0 0 10px;
+    }
+
+    .welcome-card-message p {
+        grid-column: 2;
+        grid-row: 2;
+        padding: 10px;
+    }
+
+    .welcome-card-button {
+        grid-column: 2;
+        grid-row: 3;
+        align-self: end;
+        justify-self: end;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .welcome-card-expand {
+        animation: none;
+    }
+}

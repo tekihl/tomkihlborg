@@ -1,3 +1,4 @@
+import {formatBirthDate, getAge} from '@/app/lib/birthDate'
 import {sanityFetch} from '@/sanity/lib/live'
 import {urlFor} from '@/sanity/lib/image'
 import {bioQuery, type Bio, type BioEntry, type BioLine} from '@/sanity/lib/queries'
@@ -18,6 +19,7 @@ export default async function Infobox() {
     const imageSrc = bio?.image
         ? urlFor(bio.image).width(600).auto('format').url()
         : '/images/JCR-tom-photo.jpg'
+    const born = bio?.born
     const bioCategories = bio?.bioCategories ?? []
 
     return (
@@ -31,6 +33,24 @@ export default async function Infobox() {
                     <p className="image-description">{bio.imageDescription}</p>
                 ) : null}
             </div>
+
+            {born?.fullName || born?.date || born?.place ? (
+                <div className="bio-wrapper">
+                    <p className="bio-title">Born</p>
+                    <div className="bio-text-wrapper">
+                        <p className="bio-text">
+                            {born.fullName ? <>{born.fullName}<br /></> : null}
+                            {born.date ? (
+                                <>
+                                    {formatBirthDate(born.date)}<br />
+                                    (age {getAge(born.date)})<br />
+                                </>
+                            ) : null}
+                            {born.place}
+                        </p>
+                    </div>
+                </div>
+            ) : null}
 
             {bioCategories.map((bioCategory, categoryIndex) => (
                 <div className="bio-wrapper" key={`${categoryIndex}-${bioCategory.category}`}>

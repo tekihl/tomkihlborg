@@ -4,6 +4,7 @@ import {bioCategoryType, bioEntryType, bioLineType, bioType} from './bio'
 import {mainPageType} from './mainPage'
 import {portfolioItemType, portfolioType} from './portfolio'
 import {articleImageType, richTextType, simpleTextType} from './richText'
+import {welcomeCardType} from './welcomeCard'
 
 export const schema: {types: SchemaTypeDefinition[]} = {
   types: [
@@ -18,8 +19,9 @@ export const schema: {types: SchemaTypeDefinition[]} = {
     simpleTextType,
     portfolioType,
     portfolioItemType,
+    welcomeCardType,
   ],
 }
 
 /** Document types that exist exactly once, with a fixed document ID. */
-export const singletonTypes = new Set(['bio', 'mainPage', 'portfolio'])
+export const singletonTypes = new Set(['bio', 'mainPage', 'portfolio', 'welcomeCard'])

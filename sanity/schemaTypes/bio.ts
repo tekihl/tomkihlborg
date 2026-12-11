@@ -84,7 +84,7 @@ export const bioCategoryType = defineType({
       name: 'category',
       title: 'Category',
       type: 'string',
-      description: 'For example: Born, Education',
+      description: 'For example: Education, Occupation',
       validation: (rule) => rule.required(),
     }),
     defineField({
@@ -137,6 +137,23 @@ export const bioType = defineType({
       type: 'string',
       description: 'Caption displayed below the image.',
       validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'born',
+      title: 'Born',
+      type: 'object',
+      description: 'Shown first in the infobox. The age is calculated from the date of birth.',
+      fields: [
+        defineField({name: 'fullName', title: 'Full name', type: 'string'}),
+        defineField({
+          name: 'date',
+          title: 'Date of birth',
+          type: 'date',
+          options: {dateFormat: 'MMMM D, YYYY'},
+          validation: (rule) => rule.max(new Date().toISOString().slice(0, 10)),
+        }),
+        defineField({name: 'place', title: 'Place of birth', type: 'string'}),
+      ],
     }),
     defineField({
       name: 'bioCategories',

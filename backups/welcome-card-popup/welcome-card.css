@@ -1,0 +1,237 @@
+/* Card that flies in when the site loads.
+   .welcome-card is the position (moved by dragging), .welcome-card-inner does the animation. */
+.welcome-card {
+    position: fixed;
+    z-index: 10;
+    /* Moves up on short windows so the button stays visible */
+    top: min(25%, max(15px, calc(100vh - 490px)));
+    left: 35%;
+    width: 320px;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.welcome-card:active {
+    cursor: grabbing;
+}
+
+.welcome-card-inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #fff;
+    border: 5px solid #9c0f0f;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    /* 2s wait, fly in while spinning, rest tilted for 1.5s, then drop straight */
+    animation:
+        welcome-card-fly 0.7s cubic-bezier(0.455, 0.03, 0.515, 0.955) 2s backwards,
+        welcome-card-spin 0.8s cubic-bezier(0.455, 0.03, 0.515, 0.955) 2s both,
+        welcome-card-drop 0.5s 4.3s forwards;
+}
+
+@keyframes welcome-card-fly {
+    from {
+        translate: 150vw 50vw;
+        visibility: hidden;
+    }
+
+    to {
+        translate: 0 0;
+        visibility: visible;
+    }
+}
+
+@keyframes welcome-card-spin {
+    from {
+        rotate: -360deg;
+    }
+
+    to {
+        rotate: 3deg;
+    }
+}
+
+/* Bounces to a stop */
+@keyframes welcome-card-drop {
+    0% {
+        rotate: 3deg;
+        animation-timing-function: ease-in;
+    }
+
+    36% {
+        rotate: 0deg;
+        animation-timing-function: ease-out;
+    }
+
+    54% {
+        rotate: 0.75deg;
+        animation-timing-function: ease-in;
+    }
+
+    72% {
+        rotate: 0deg;
+        animation-timing-function: ease-out;
+    }
+
+    82% {
+        rotate: 0.2deg;
+        animation-timing-function: ease-in;
+    }
+
+    100% {
+        rotate: 0deg;
+    }
+}
+
+.welcome-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 55px;
+    padding: 5px 40px;
+    background: #9c0f0f;
+}
+
+.welcome-card-title {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+    text-align: center;
+}
+
+.welcome-card-close {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 30px;
+    height: 30px;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+/* The two lines of the X */
+.welcome-card-close::before,
+.welcome-card-close::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: #fff;
+    transform: rotate(45deg);
+}
+
+.welcome-card-close::after {
+    transform: rotate(-45deg);
+}
+
+.welcome-card-close:focus-visible {
+    outline: 2px solid #fff;
+}
+
+.welcome-card-message {
+    display: flex;
+    gap: 7px;
+    width: 100%;
+    padding: 6px 10px 0 8px;
+}
+
+.welcome-card-message img {
+    flex-shrink: 0;
+}
+
+.welcome-card-message p {
+    padding-top: 2px;
+    color: #000;
+    font-weight: 600;
+}
+
+.welcome-card-animation {
+    display: block;
+    width: 80%;
+    height: auto;
+    margin-bottom: 15px;
+}
+
+.welcome-card-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    min-height: 50px;
+    margin: 0 7px 7px;
+    border: 1px solid #b6b6b6;
+    border-radius: 2px;
+    background: #f3f3f3;
+    color: #1206ff;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.welcome-card-button:hover {
+    background: #e6e6e6;
+}
+
+/* Phones: part of the page, between the heading and the tab row.
+   Takes up no space until it flies in, then pushes the page down. */
+@media screen and (max-width: 600px) {
+    .welcome-card {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100%;
+        margin: 10px 0;
+        /* Ignore any position it was dragged to on a wider window */
+        transform: none !important;
+        cursor: auto;
+        touch-action: auto;
+        animation: welcome-card-make-room 0.2s ease-in-out 2s backwards;
+    }
+
+    .welcome-card:active {
+        cursor: auto;
+    }
+
+    .welcome-card-header {
+        min-height: 40px;
+    }
+
+    .welcome-card-animation {
+        width: 40%;
+        margin-bottom: 10px;
+    }
+
+    .welcome-card-button {
+        min-height: 40px;
+    }
+
+    /* The card starts outside the page; don't let that make the page scroll sideways */
+    .main-wrapper {
+        overflow-x: clip;
+    }
+}
+
+@keyframes welcome-card-make-room {
+    from {
+        max-height: 0;
+        margin: 0;
+    }
+
+    to {
+        max-height: 400px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .welcome-card,
+    .welcome-card-inner {
+        animation: none;
+    }
+}

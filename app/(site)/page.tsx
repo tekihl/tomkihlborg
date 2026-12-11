@@ -10,6 +10,9 @@ import {
     type MainPageSection,
 } from '@/sanity/lib/queries'
 
+// Rebuild the page at least once a day so the age in the infobox stays correct
+export const revalidate = 86400
+
 export default async function HomePage() {
     const {data: mainPage} = (await sanityFetch({query: mainPageQuery})) as {data: MainPage}
     // References to unpublished or deleted documents resolve to null.
@@ -19,6 +22,14 @@ export default async function HomePage() {
 
     return (
         <>
+            {mainPage?.tagline ? <p className="tagline">{mainPage.tagline}</p> : null}
+
+            {mainPage?.hatnote?.length ? (
+                <div className="hatnote" role="note">
+                    <PortableTextContent value={mainPage.hatnote} />
+                </div>
+            ) : null}
+
             <Infobox />
 
             {sections.map((section) => (

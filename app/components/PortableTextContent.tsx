@@ -5,22 +5,14 @@ import type {SanityImageSource} from '@sanity/image-url'
 import {urlFor} from '@/sanity/lib/image'
 import {articleAnchor} from '@/sanity/lib/queries'
 
-/** Bullet lists are split into side-by-side columns of this many items. */
-const ITEMS_PER_COLUMN = 4
+/** Bullet lists longer than this flow into columns; shorter ones stay a single list. */
+const MAX_SINGLE_COLUMN_ITEMS = 4
 
 type ArticleImageValue = {
     image?: SanityImageSource
     alt?: string
     caption?: string
     layout?: 'right' | 'left' | 'full'
-}
-
-function chunk<T>(items: T[], size: number) {
-    const chunks: T[][] = []
-    for (let i = 0; i < items.length; i += size) {
-        chunks.push(items.slice(i, i + size))
-    }
-    return chunks
 }
 
 const components: PortableTextComponents = {
@@ -30,19 +22,14 @@ const components: PortableTextComponents = {
     },
     list: {
         bullet: ({children, value}) => {
-            // Nested lists render normally; only top-level lists are split into columns.
-            if (value.level && value.level > 1) {
-                return <ul className="bullet-list">{children}</ul>
-            }
-            const columns = chunk(Children.toArray(children), ITEMS_PER_COLUMN)
+            // Nested lists render normally; only long top-level lists get columns.
+            // The number of columns depends on the available width, see misc.css.
+            const isNested = Boolean(value.level && value.level > 1)
+            const useColumns = !isNested && Children.count(children) > MAX_SINGLE_COLUMN_ITEMS
             return (
-                <div className="lists-wrapper">
-                    {columns.map((column, index) => (
-                        <ul className="bullet-list" key={index}>
-                            {column}
-                        </ul>
-                    ))}
-                </div>
+                <ul className={useColumns ? 'bullet-list bullet-list--columns' : 'bullet-list'}>
+                    {children}
+                </ul>
             )
         },
         number: ({children}) => <ol className="number-list">{children}</ol>,

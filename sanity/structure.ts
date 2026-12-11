@@ -17,6 +17,10 @@ export const structure: StructureResolver = (S) =>
         .title('Portfolio')
         .id('portfolio')
         .child(S.document().schemaType('portfolio').documentId('portfolio')),
+      S.listItem()
+        .title('Welcome card')
+        .id('welcomeCard')
+        .child(S.document().schemaType('welcomeCard').documentId('welcomeCard')),
       S.divider(),
       S.documentTypeListItem('article').title('Articles'),
     ])

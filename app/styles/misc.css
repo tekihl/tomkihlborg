@@ -34,5 +34,24 @@ ul {
 
 .bullet-list {
     list-style: disc;
+    margin: 10px 0;
+}
+
+.bullet-list .bullet-list {
+    margin: 0;
+}
+
+/* As many columns as fit, at least 120px wide each and never more than 3.
+   The browser wraps and balances the items. */
+.bullet-list--columns {
+    columns: 3 120px;
+    column-gap: 20px;
+    padding-left: 0;
+}
+
+/* Indent the items, not the list, so bullets line up in every column */
+.bullet-list--columns > li {
+    margin-left: 20px;
+    break-inside: avoid;
 }
 

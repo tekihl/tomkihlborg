@@ -1,6 +1,6 @@
-import {defineArrayMember, defineField, defineType} from 'sanity'
+import {defineArrayMember, defineField, defineType, type UrlRule} from 'sanity'
 
-const urlValidation = (rule: any) =>
+const urlValidation = (rule: UrlRule) =>
   rule.uri({scheme: ['http', 'https', 'mailto', 'tel'], allowRelative: true})
 
 /** Image placed inside article text, Wikipedia-thumbnail style by default. */
@@ -109,7 +109,7 @@ export const richTextType = defineType({
   ],
 })
 
-/** Paragraphs with bold, italic and links only. Used for portfolio descriptions. */
+/** Paragraphs with bold, italic and links only. Used for portfolio descriptions and the main page note. */
 export const simpleTextType = defineType({
   name: 'simpleText',
   title: 'Simple text',
