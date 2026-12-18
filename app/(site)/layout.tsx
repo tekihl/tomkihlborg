@@ -6,6 +6,7 @@ import WelcomeCard from "@/app/components/WelcomeCard";
 import { sanityFetch, SanityLive } from "@/sanity/lib/live";
 import {
   sidebarArticleQuery,
+  taglineQuery,
   welcomeCardQuery,
   type Article,
   type WelcomeCardData,
@@ -16,9 +17,10 @@ export default async function SiteLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [{ data: welcomeCard }, { data: sidebarArticle }] = await Promise.all([
+  const [{ data: welcomeCard }, { data: sidebarArticle }, { data: tagline }] = await Promise.all([
     sanityFetch({ query: welcomeCardQuery }) as Promise<{ data: WelcomeCardData }>,
     sanityFetch({ query: sidebarArticleQuery }) as Promise<{ data: Article | null }>,
+    sanityFetch({ query: taglineQuery }) as Promise<{ data: string | null }>,
   ]);
 
   // The sidebar is a compact index: lists and subheadings, no running text or images
@@ -31,6 +33,7 @@ export default async function SiteLayout({
       <div className="main-container">
         <Header
           welcomeCard={<WelcomeCard card={welcomeCard} />}
+          tagline={tagline}
           sidebar={
             sidebarArticle?.title && sidebarBody.length > 0 ? (
               <ArticleSidebar title={sidebarArticle.title}>

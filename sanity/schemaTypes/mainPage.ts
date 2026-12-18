@@ -23,9 +23,9 @@ export const mainPageType = defineType({
       name: 'articles',
       title: 'Sections',
       description:
-        'Drag to reorder. Only articles (and the portfolio) listed here are shown on the main page.',
+        'Drag to reorder. Only articles listed here are shown on the main page. The portfolio has its own page.',
       type: 'array',
-      of: [defineArrayMember({type: 'reference', to: [{type: 'article'}, {type: 'portfolio'}]})],
+      of: [defineArrayMember({type: 'reference', to: [{type: 'article'}]})],
     }),
     defineField({
       name: 'sidebarArticle',

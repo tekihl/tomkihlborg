@@ -47,8 +47,10 @@ const components: PortableTextComponents = {
         },
         internalLink: ({children, value}) => {
             if (!value?.targetId) return <>{children}</>
+            if (value.targetType === 'portfolio') return <a href="/portfolio">{children}</a>
             const anchor = articleAnchor({_id: value.targetId, title: value.targetTitle})
-            return <a href={`#${anchor}`}>{children}</a>
+            // Sections live on the main page, so this also works from a blog post.
+            return <a href={`/#${anchor}`}>{children}</a>
         },
     },
     types: {

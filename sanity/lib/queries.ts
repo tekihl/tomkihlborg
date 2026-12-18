@@ -18,19 +18,15 @@ export type PortfolioItem = {
   image?: SanityImageSource & {alt?: string}
 }
 
-export type Portfolio = {
-  _id: string
-  _type: 'portfolio'
+export type PortfolioPage = {
   title?: string
+  intro?: PortableTextBlock[]
   items?: PortfolioItem[]
-}
-
-export type MainPageSection = (Article & {_type: 'article'}) | Portfolio
+} | null
 
 export type MainPage = {
-  tagline?: string
   hatnote?: PortableTextBlock[]
-  articles?: (MainPageSection | null)[]
+  articles?: Article[]
 } | null
 
 export type BioLine = {text?: string; url?: string}
@@ -55,28 +51,36 @@ export type WelcomeCardData = {
   buttonUrl?: string
 } | null
 
-// Internal links get the target article's id and title so the page can build its anchor.
-const articleBody = `body[]{
+// Internal links get the target's id, type and title so the page can build the link.
+const richTextField = (field: string) => `"${field}": ${field}[]{
     ...,
     markDefs[]{
       ...,
       _type == "internalLink" => {
         "targetId": reference->_id,
+        "targetType": reference->_type,
         "targetTitle": reference->title
       }
     }
   }`
 
+const articleBody = richTextField('body')
+
+// Only articles: the portfolio has its own page now, so a leftover reference to it is skipped.
+// References to unpublished or deleted documents are skipped too.
 export const mainPageQuery = `*[_id == "mainPage"][0]{
-  tagline,
   hatnote,
-  articles[]->{
+  "articles": articles[@->_type == "article"]->{
     _id,
-    _type,
     title,
-    _type == "portfolio" => {items},
-    _type == "article" => {${articleBody}}
+    ${articleBody}
   }
+}`
+
+export const portfolioPageQuery = `*[_id == "portfolio"][0]{
+  title,
+  ${richTextField('intro')},
+  items
 }`
 
 export const bioQuery = `*[_id == "bio"][0]{
@@ -89,6 +93,8 @@ export const bioQuery = `*[_id == "bio"][0]{
     items[]{line1, line2, line3, line4}
   }
 }`
+
+export const taglineQuery = `*[_id == "mainPage"][0].tagline`
 
 export const sidebarArticleQuery = `*[_id == "mainPage"][0].sidebarArticle->{
   _id,
@@ -106,6 +112,45 @@ export const welcomeCardQuery = `*[_id == "welcomeCard"][0]{
   buttonLabel,
   buttonUrl
 }`
+
+export type PostSummary = {
+  _id: string
+  title?: string
+  slug: string
+  publishedAt?: string
+  excerpt?: string
+}
+
+export type Post = (PostSummary & {body?: PortableTextBlock[]}) | null
+
+const postFields = `_id, title, "slug": slug.current, publishedAt, excerpt`
+
+export const postsQuery = `*[_type == "post" && defined(slug.current)] | order(publishedAt desc){
+  ${postFields},
+  ${articleBody}
+}`
+
+export type BlogPage = {intro?: PortableTextBlock[]} | null
+
+export const blogPageQuery = `*[_id == "blogPage"][0]{
+  ${richTextField('intro')}
+}`
+
+export const postQuery = `*[_type == "post" && slug.current == $slug][0]{
+  ${postFields},
+  ${articleBody}
+}`
+
+/** Date as shown on the blog, e.g. "14 December 2026". */
+export function formatPostDate(date?: string) {
+  if (!date) return ''
+  return new Date(date).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'Europe/Stockholm',
+  })
+}
 
 /** Anchor id for an article section: slug of its title, or its document id if untitled. */
 export function articleAnchor(article: {_id?: string; title?: string}) {

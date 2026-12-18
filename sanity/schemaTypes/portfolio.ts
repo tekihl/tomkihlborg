@@ -62,10 +62,17 @@ export const portfolioType = defineType({
   fields: [
     defineField({
       name: 'title',
-      title: 'Section title',
+      title: 'Title',
       type: 'string',
+      description: 'Used in the Studio and when linking to the portfolio from an article.',
       initialValue: 'Portfolio',
       validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'intro',
+      title: 'Intro',
+      type: 'richText',
+      description: 'Optional. Shown above the projects on /portfolio, without a heading.',
     }),
     defineField({
       name: 'items',

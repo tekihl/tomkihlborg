@@ -23,4 +23,28 @@ export const structure: StructureResolver = (S) =>
         .child(S.document().schemaType('welcomeCard').documentId('welcomeCard')),
       S.divider(),
       S.documentTypeListItem('article').title('Articles'),
+      S.listItem()
+        .title('Blog posts')
+        .id('post')
+        .schemaType('post')
+        .child(
+          S.list()
+            .title('Blog')
+            .items([
+              S.listItem()
+                .title('Blog page')
+                .id('blogPage')
+                .child(S.document().schemaType('blogPage').documentId('blogPage')),
+              S.divider(),
+              S.listItem()
+                .title('Posts')
+                .id('posts')
+                .schemaType('post')
+                .child(
+                  S.documentTypeList('post')
+                    .title('Posts')
+                    .defaultOrdering([{field: 'publishedAt', direction: 'desc'}])
+                ),
+            ])
+        ),
     ])

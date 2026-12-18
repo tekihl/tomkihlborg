@@ -42,3 +42,34 @@
 .hatnote .breadText {
     padding: 0;
 }
+
+/* Blog: the list of posts on /blog */
+.post-list {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+.post-list .sub-heading a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.post-list .sub-heading a:hover {
+    text-decoration: underline;
+}
+
+/* Blog: the date under a post title */
+.article-section > .tagline {
+    margin-top: 0;
+}
+
+.post-back {
+    padding-top: 15px;
+}
+
+/* Blog: link to the full post when it is cut on /blog */
+.read-more {
+    clear: both;
+    padding-top: 5px;
+}
